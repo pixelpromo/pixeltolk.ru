@@ -266,23 +266,26 @@
   .upcoming h3 { font-size: 19px; font-weight: 800; margin: 12px 0; }
   .upcoming p { color: var(--grey); font-size: 14.5px; margin-top: auto; }
 
-  /* ---------- Участвовать ---------- */
-  .participate { margin-top: 40px; max-width: 720px; }
-  .participate__list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .participate__list b { display: block; font-size: 16px; }
-  .participate__list span { color: var(--grey); font-size: 14px; }
+  /* ---------- Плитки-ссылки (участие, контакты, проекты, соцсети) ---------- */
+  .tiles { display: grid; gap: 16px; }
+  .tiles--2 { grid-template-columns: repeat(2, 1fr); }
+  .tiles--3 { grid-template-columns: repeat(3, 1fr); }
+  .tiles--5 { grid-template-columns: repeat(5, 1fr); }
 
-  .participate__contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-  .contact-card {
-    display: flex; flex-direction: column; gap: 6px;
+  .tile-card {
+    display: flex; flex-direction: column; gap: 8px;
     border: 1px solid var(--line); background: #fff;
-    padding: 20px 22px;
+    padding: 22px 24px; min-height: 96px;
     transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
   }
-  .contact-card:hover { border-color: var(--red); box-shadow: var(--shadow); transform: translateY(-2px); }
-  .contact-card__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
-  .contact-card__value { font-size: 20px; font-weight: 800; color: var(--ink); word-break: break-all; }
-  .contact-card:hover .contact-card__value { color: var(--red); }
+  .tile-card--center { justify-content: center; align-items: center; text-align: center; }
+  a.tile-card:hover { border-color: var(--red); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .tile-card__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+  .tile-card__title { font-size: 18px; font-weight: 800; color: var(--ink); }
+  .tile-card__desc { color: var(--grey); font-size: 14px; }
+  .tile-card__value { font-size: 20px; font-weight: 800; color: var(--ink); word-break: break-all; }
+  a.tile-card:hover .tile-card__title,
+  a.tile-card:hover .tile-card__value { color: var(--red); }
 
   /* ---------- Подвал ---------- */
   footer.site { background: var(--ink); color: #fff; padding: 60px 0 34px; }
@@ -314,12 +317,14 @@
     .hero__grid, .launch__grid { grid-template-columns: 1fr; }
     .topics__grid, .upcoming__grid { grid-template-columns: repeat(2, 1fr); }
     .format__grid { grid-template-columns: repeat(2, 1fr); }
+    .tiles--5 { grid-template-columns: repeat(3, 1fr); }
+    .tiles--3 { grid-template-columns: repeat(2, 1fr); }
     .footer__grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) {
     .topics__grid, .upcoming__grid, .format__grid { grid-template-columns: 1fr; }
     .footer__grid { grid-template-columns: 1fr; }
-    .participate__contacts { grid-template-columns: 1fr; }
+    .tiles--5, .tiles--3, .tiles--2 { grid-template-columns: 1fr; }
     .hero { padding-top: 60px; }
     section { padding: 60px 0; }
   }
@@ -597,24 +602,85 @@
         Мы ищем гостей, партнёров и просто неравнодушных. Напишите на почту или в Telegram — вернёмся с ответом.
       </p>
 
-      <div class="participate">
-        <ul class="participate__list">
-          <li><b>Стать гостем выпуска</b><span>Поделиться опытом и сесть за стол с коллегами.</span></li>
-          <li><b>Предложить тему</b><span>Рассказать, что сейчас болит у вашего агентства.</span></li>
-          <li><b>Стать партнёром</b><span>Поддержать серию и показаться аудитории агентств.</span></li>
-          <li><b>Просто следить</b><span>Получать анонсы и материалы новых выпусков.</span></li>
-        </ul>
-
-        <div class="participate__contacts">
-          <a class="contact-card js-email" href="#">
-            <span class="contact-card__label">Почта</span>
-            <span class="contact-card__value">…</span>
-          </a>
-          <a class="contact-card js-telegram" href="#" target="_blank" rel="noopener">
-            <span class="contact-card__label">тг</span>
-            <span class="contact-card__value">@…</span>
-          </a>
+      <div class="tiles tiles--2" style="margin-top:40px">
+        <div class="tile-card">
+          <span class="tile-card__label">01</span>
+          <b class="tile-card__title">Стать гостем выпуска</b>
+          <span class="tile-card__desc">Поделиться опытом и сесть за стол с коллегами.</span>
         </div>
+        <div class="tile-card">
+          <span class="tile-card__label">02</span>
+          <b class="tile-card__title">Предложить тему</b>
+          <span class="tile-card__desc">Рассказать, что сейчас болит у вашего агентства.</span>
+        </div>
+        <div class="tile-card">
+          <span class="tile-card__label">03</span>
+          <b class="tile-card__title">Стать партнёром</b>
+          <span class="tile-card__desc">Поддержать серию и показаться аудитории агентств.</span>
+        </div>
+        <div class="tile-card">
+          <span class="tile-card__label">04</span>
+          <b class="tile-card__title">Просто следить</b>
+          <span class="tile-card__desc">Получать анонсы и материалы новых выпусков.</span>
+        </div>
+      </div>
+
+      <div class="tiles tiles--3" style="margin-top:16px">
+        <a class="tile-card js-email" href="#">
+          <span class="tile-card__label">Почта</span>
+          <span class="tile-card__value">…</span>
+        </a>
+        <a class="tile-card js-telegram" href="#" target="_blank" rel="noopener">
+          <span class="tile-card__label">тг</span>
+          <span class="tile-card__value">@…</span>
+        </a>
+        <a class="tile-card" href="https://pixelplus.ru" target="_blank" rel="noopener">
+          <span class="tile-card__label">Сайт агентства</span>
+          <span class="tile-card__value">pixelplus.ru</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ДРУГИЕ ПРОЕКТЫ
+       ============================================================ -->
+  <section id="proekty">
+    <div class="wrap">
+      <span class="eyebrow">Другие проекты</span>
+      <h2 class="section-title">Наши подкасты</h2>
+      <p class="section-sub">Две серии подкастов от Пиксель Плюс.</p>
+
+      <div class="tiles tiles--2" style="margin-top:40px">
+        <!-- TODO: подставить реальные домены -->
+        <a class="tile-card" href="#" target="_blank" rel="noopener">
+          <span class="tile-card__label">Подкаст</span>
+          <b class="tile-card__title">Pixel Site</b>
+        </a>
+        <a class="tile-card" href="#" target="_blank" rel="noopener">
+          <span class="tile-card__label">Подкаст</span>
+          <b class="tile-card__title">Pixel Подкаст</b>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ПИКСЕЛЬ ПЛЮС В СОЦСЕТЯХ
+       ============================================================ -->
+  <section id="sotseti">
+    <div class="wrap">
+      <span class="eyebrow">Пиксель Плюс</span>
+      <h2 class="section-title">Соцсети и каналы</h2>
+      <p class="section-sub">Подписывайтесь на основные площадки агентства.</p>
+
+      <div class="tiles tiles--5" style="margin-top:40px">
+        <!-- TODO: подставить реальные ссылки -->
+        <a class="tile-card tile-card--center" href="#" target="_blank" rel="noopener"><b class="tile-card__title">ВКонтакте</b></a>
+        <a class="tile-card tile-card--center" href="#" target="_blank" rel="noopener"><b class="tile-card__title">Instagram</b></a>
+        <a class="tile-card tile-card--center" href="#" target="_blank" rel="noopener"><b class="tile-card__title">Telegram</b></a>
+        <a class="tile-card tile-card--center" href="#" target="_blank" rel="noopener"><b class="tile-card__title">YouTube</b></a>
+        <a class="tile-card tile-card--center" href="#" target="_blank" rel="noopener"><b class="tile-card__title">Max</b></a>
       </div>
     </div>
   </section>
@@ -682,12 +748,12 @@
 
     document.querySelectorAll(".js-email").forEach(function (a) {
       a.href = "mailto:" + EMAIL;
-      var v = a.querySelector(".contact-card__value");
+      var v = a.querySelector(".tile-card__value");
       if (v) { v.textContent = EMAIL; } else { a.textContent = EMAIL; }
     });
     document.querySelectorAll(".js-telegram").forEach(function (a) {
       a.href = "https://t.me/" + TG_USER;
-      var v = a.querySelector(".contact-card__value");
+      var v = a.querySelector(".tile-card__value");
       if (v) { v.textContent = "@" + TG_USER; } else { a.textContent = "@" + TG_USER; }
     });
 
