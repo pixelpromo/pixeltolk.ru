@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пиксель Толк — разговор со смыслом</title>
+<meta name="description" content="Пиксель Толк — онлайн-круглые столы для диджитал-агентств. Гости, темы и разговоры, в которых есть толк.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='6' height='1' fill='%23CC0000'/%3E%3Crect x='0' y='1' width='8' height='5' fill='%23CC0000'/%3E%3Crect x='1' y='6' width='6' height='1' fill='%23CC0000'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%23CC0000'/%3E%3Crect x='2' y='2' width='4' height='1' fill='%23fff'/%3E%3Crect x='2' y='4' width='3' height='1' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  /* ============================================================
+     ПИКСЕЛЬ ТОЛК — дизайн-токены (стиль Pixel Plus: #CC0000)
+     ============================================================ */
+  :root {
+    --red: #CC0000;
+    --red-dark: #A30000;
+    --red-bright: #FF4D4D;
+    --red-soft: #FFEDED;
+    --ink: #0A0A0A;
+    --ink-soft: #3B3B3B;
+    --grey: #6F6A64;
+    --line: #E7E1DB;
+    --paper: #FFFFFF;
+    --paper-dim: #F7F4F1;
+    --pix: 24px; /* шаг пиксельной сетки */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    --shadow: 0 18px 40px -22px rgba(10, 10, 10, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; }
+  ul { list-style: none; }
+
+  .wrap { width: min(1160px, 92vw); margin: 0 auto; }
+
+  /* ---------- Кнопки ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform .12s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+    text-decoration: none;
+  }
+  .btn--primary {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+  .btn--primary:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translate(-1px,-1px); box-shadow: 6px 6px 0 0 var(--ink); }
+  .btn--ghost { background: transparent; color: var(--ink); }
+  .btn--ghost:hover { background: var(--ink); color: #fff; }
+  .btn:active { transform: translate(1px,1px); box-shadow: 2px 2px 0 0 var(--ink); }
+
+  /* ---------- Пиксельный уголок (декор) ---------- */
+  .pix-corner { position: relative; }
+  .pix-corner::before {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px;
+    width: 10px; height: 10px;
+    background:
+      linear-gradient(var(--red), var(--red)) 0 0 / 10px 3px no-repeat,
+      linear-gradient(var(--red), var(--red)) 7px 0 / 3px 10px no-repeat;
+    pointer-events: none;
+  }
+
+  /* ---------- Заголовки ---------- */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--red); }
+  h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; }
+  .section-title { font-size: clamp(28px, 4.6vw, 46px); font-weight: 800; }
+  .section-sub { color: var(--grey); font-size: 17px; margin-top: 14px; max-width: 60ch; }
+
+  section { padding: 84px 0; }
+
+  /* ---------- Шапка ---------- */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site__bar { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand__mark { width: 34px; height: 34px; flex: none; }
+  .brand__name { font-weight: 800; font-size: 19px; letter-spacing: -0.01em; line-height: 1.05; }
+  .brand__name em { font-style: normal; color: var(--red); }
+
+  nav.main ul { display: flex; gap: 28px; }
+  nav.main a { font-size: 15px; font-weight: 600; color: var(--ink-soft); position: relative; }
+  nav.main a:hover { color: var(--red); }
+  nav.main a::after {
+    content: ""; position: absolute; left: 0; bottom: -6px;
+    width: 0; height: 3px; background: var(--red); transition: width .18s ease;
+  }
+  nav.main a:hover::after { width: 100%; }
+  .site__cta { display: flex; align-items: center; gap: 14px; }
+  .site__cta .btn { padding: 11px 18px; font-size: 14px; }
+
+  .burger { display: none; background: none; border: 1px solid var(--ink); width: 44px; height: 44px; cursor: pointer; }
+  .burger span { display: block; width: 18px; height: 2px; background: var(--ink); margin: 4px auto; }
+
+  /* ---------- Герой (тёмная тема) ---------- */
+  .hero {
+    position: relative; padding: 96px 0 72px; overflow: hidden;
+    background: #0B0B0B; color: #fff; border-bottom: 1px solid #242424;
+  }
+
+  /* Стена «онлайн-созвона»: много плиток с участниками */
+  .video-wall {
+    position: absolute; inset: 0; z-index: 0;
+    display: grid; gap: 6px; padding: 8px;
+    grid-auto-rows: minmax(64px, 1fr);
+    overflow: hidden; pointer-events: none;
+  }
+  .tile {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+    background: #201e1d; border-radius: 6px; overflow: hidden;
+    transition: box-shadow .3s ease;
+  }
+  .tile__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile__fallback {
+    width: 54%; max-width: 68px; min-width: 28px; aspect-ratio: 1 / 1;
+    border-radius: 50%; display: grid; place-items: center;
+    color: #fff; font-weight: 800; font-size: clamp(14px, 2vw, 22px);
+  }
+  .tile__name {
+    position: absolute; left: 6px; bottom: 6px; z-index: 2;
+    font-size: clamp(9px, .95vw, 11px); color: #fff;
+    background: rgba(0,0,0,0.52); padding: 2px 6px; border-radius: 2px;
+    white-space: nowrap;
+  }
+  .tile__mic { position: absolute; top: 6px; right: 6px; z-index: 2; width: 14px; height: 14px; color: #fff; }
+  .tile__mic--muted { color: rgba(255,255,255,0.42); }
+  .tile.speaking::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    box-shadow: inset 0 0 0 3px var(--red-bright);
+    pointer-events: none;
+  }
+
+  /* Равномерное затемнение поверх стены, чтобы текст читался */
+  .hero__overlay {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: rgba(11,11,11,0.82);
+  }
+
+  .hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero__badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+    padding: 8px 14px; margin-bottom: 24px;
+  }
+  .hero__badge::before { content: ""; width: 8px; height: 8px; background: var(--red-bright); animation: blink 1.4s steps(2, start) infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .hero h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+  .hero h1 em { font-style: normal; color: var(--red-bright); }
+
+  .hero__wordplay { margin-top: 22px; font-size: clamp(18px, 2.4vw, 23px); font-weight: 700; line-height: 1.5; max-width: 54ch; color: #fff; }
+  .hero__wordplay .k { color: var(--red-bright); }
+
+  .hero__text { color: rgba(255,255,255,0.78); font-size: 18px; margin-top: 20px; max-width: 52ch; }
+  .hero__actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; }
+  .hero .btn--ghost { color: #fff; border-color: rgba(255,255,255,0.45); }
+  .hero .btn--ghost:hover { background: #fff; color: var(--ink); }
+  .hero .btn--primary { box-shadow: 4px 4px 0 0 rgba(255,255,255,0.22); }
+  .hero .btn--primary:hover { box-shadow: 6px 6px 0 0 rgba(255,255,255,0.28); }
+
+  .hero__stats { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid #2b2b2b; background: #161616; box-shadow: none; }
+  .stat { flex: 1 1 50%; padding: 26px 24px; }
+  .stat + .stat { border-left: 1px solid #2b2b2b; }
+  .stat:nth-child(3) { border-top: 1px solid #2b2b2b; }
+  .stat:nth-child(4) { border-left: 1px solid #2b2b2b; border-top: 1px solid #2b2b2b; }
+  .stat b { display: block; font-size: 30px; font-weight: 800; color: var(--red-bright); line-height: 1; }
+  .stat span { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  /* ---------- Первый выпуск ---------- */
+  .launch { background: var(--ink); color: #fff; }
+  .launch .eyebrow { color: #fff; }
+  .launch .eyebrow::before { background: var(--red); }
+  .launch .section-sub { color: rgba(255,255,255,0.7); }
+  .launch__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: stretch; margin-top: 40px; }
+  .launch__card {
+    background: #171717; border: 1px solid #2b2b2b; padding: 36px; position: relative;
+  }
+  .launch__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .launch__theme { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; margin: 14px 0 16px; letter-spacing: -0.02em; }
+  .launch__desc { color: rgba(255,255,255,0.78); font-size: 16px; }
+  .launch__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tag { font-family: var(--font-mono); font-size: 12px; border: 1px solid #333; color: #ccc; padding: 6px 10px; }
+  .launch__cta { margin-top: 26px; }
+  .launch__cta .btn--primary { box-shadow: 4px 4px 0 0 rgba(255,255,255,0.9); border-color: var(--red); }
+  .launch__cta .btn--primary:hover { box-shadow: 6px 6px 0 0 rgba(255,255,255,0.95); }
+
+  .launch__guests { background: #171717; border: 1px solid #2b2b2b; padding: 36px; }
+  .launch__guests h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .launch__guests .note { font-size: 13.5px; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+  .guest { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px dashed #2b2b2b; }
+  .guest:first-of-type { border-top: 0; }
+  .guest__avatar {
+    width: 46px; height: 46px; flex: none; background: transparent;
+    border: 1px dashed #444; display: grid; place-items: center; font-weight: 800; color: #888; font-size: 18px;
+  }
+  .guest__name { font-weight: 700; color: #aaa; }
+  .guest__role { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  /* ---------- Тематика ---------- */
+  .topics__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .topic { border: 1px solid var(--line); padding: 28px 26px; background: #fff; transition: transform .15s ease, box-shadow .15s ease; }
+  .topic:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .topic__num { font-family: var(--font-mono); color: var(--red); font-size: 13px; font-weight: 700; }
+  .topic h3 { font-size: 19px; font-weight: 800; margin: 12px 0 10px; }
+  .topic p { color: var(--grey); font-size: 14.5px; }
+
+  /* ---------- Формат ---------- */
+  .format { background: var(--paper-dim); }
+  .format__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; counter-reset: step; }
+  .step { background: #fff; border: 1px solid var(--line); padding: 28px 24px; position: relative; }
+  .step::before {
+    counter-increment: step; content: "0" counter(step);
+    font-family: var(--font-mono); font-size: 13px; color: var(--red); font-weight: 700;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .step h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+  .step p { color: var(--grey); font-size: 14.5px; }
+
+  /* ---------- Анонсы будущих ---------- */
+  .upcoming__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .upcoming { border: 1px solid var(--line); padding: 26px; background: #fff; display: flex; flex-direction: column; }
+  .upcoming__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+  .upcoming__status { font-family: var(--font-mono); font-size: 11px; color: var(--red); text-transform: uppercase; letter-spacing: .12em; margin-top: 10px; }
+  .upcoming h3 { font-size: 19px; font-weight: 800; margin: 12px 0; }
+  .upcoming p { color: var(--grey); font-size: 14.5px; margin-top: auto; }
+
+  /* ---------- Участвовать ---------- */
+  .participate { margin-top: 40px; max-width: 720px; }
+  .participate__list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .participate__list b { display: block; font-size: 16px; }
+  .participate__list span { color: var(--grey); font-size: 14px; }
+
+  .participate__contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .contact-card {
+    display: flex; flex-direction: column; gap: 6px;
+    border: 1px solid var(--line); background: #fff;
+    padding: 20px 22px;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+  }
+  .contact-card:hover { border-color: var(--red); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .contact-card__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+  .contact-card__value { font-size: 20px; font-weight: 800; color: var(--ink); word-break: break-all; }
+  .contact-card:hover .contact-card__value { color: var(--red); }
+
+  /* ---------- Подвал ---------- */
+  footer.site { background: var(--ink); color: #fff; padding: 60px 0 34px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  .footer__decode { font-family: var(--font-mono); font-size: 13px; color: #bbb; margin-top: 16px; max-width: 40ch; }
+  .footer h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #888; margin-bottom: 16px; }
+  .footer ul li { margin-bottom: 10px; }
+  .footer ul a { color: #ccc; font-size: 14.5px; }
+  .footer ul a:hover { color: var(--red); }
+  .footer__bottom {
+    border-top: 1px solid #262626; margin-top: 44px; padding-top: 22px;
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+    font-size: 13px; color: #777;
+  }
+  .footer__bottom .hash { color: var(--red); font-weight: 700; }
+
+  /* ---------- Появление при скролле ----------
+     Важно: контент виден по умолчанию. Скрытие включается только
+     через класс .reveal-init, который добавляет JS. Так блоки
+     никогда не останутся невидимыми на любом экране. ---------- */
+  .reveal.reveal-init { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.reveal-init.is-visible { opacity: 1; transform: none; }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width: 960px) {
+    nav.main { display: none; }
+    .burger { display: block; }
+    .hero__overlay { background: rgba(11,11,11,0.85); }
+    .hero__grid, .launch__grid { grid-template-columns: 1fr; }
+    .topics__grid, .upcoming__grid { grid-template-columns: repeat(2, 1fr); }
+    .format__grid { grid-template-columns: repeat(2, 1fr); }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .topics__grid, .upcoming__grid, .format__grid { grid-template-columns: 1fr; }
+    .footer__grid { grid-template-columns: 1fr; }
+    .participate__contacts { grid-template-columns: 1fr; }
+    .hero { padding-top: 60px; }
+    section { padding: 60px 0; }
+  }
+
+  /* Мобильное меню */
+  .mobile-nav { display: none; position: fixed; inset: 72px 0 0 0; background: #fff; z-index: 45; border-top: 1px solid var(--line); padding: 24px 4vw; }
+  .mobile-nav.open { display: block; }
+  .mobile-nav a { display: block; padding: 14px 0; font-size: 18px; font-weight: 700; border-bottom: 1px solid var(--line); }
+  .mobile-nav .btn { margin-top: 18px; width: 100%; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ШАПКА
+     ============================================================ -->
+<header class="site">
+  <div class="wrap site__bar">
+    <a class="brand" href="#top" aria-label="Пиксель Толк — на главную">
+      <svg class="brand__mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="0" width="6" height="1" fill="#CC0000"/>
+        <rect x="0" y="1" width="8" height="5" fill="#CC0000"/>
+        <rect x="1" y="6" width="6" height="1" fill="#CC0000"/>
+        <rect x="3" y="7" width="1" height="1" fill="#CC0000"/>
+        <rect x="2" y="2" width="4" height="1" fill="#fff"/>
+        <rect x="2" y="4" width="3" height="1" fill="#fff"/>
+      </svg>
+      <span class="brand__name">Пиксель <em>Толк</em></span>
+    </a>
+
+    <nav class="main" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#vypusk">Первый выпуск</a></li>
+        <li><a href="#temy">О чём говорим</a></li>
+        <li><a href="#format">Формат</a></li>
+        <li><a href="#anonsy">Анонсы</a></li>
+      </ul>
+    </nav>
+
+    <div class="site__cta">
+      <a class="btn btn--primary" href="#uchastvovat">Стать участником</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Мобильное меню -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#vypusk">Первый выпуск</a>
+  <a href="#temy">О чём говорим</a>
+  <a href="#format">Формат</a>
+  <a href="#anonsy">Анонсы</a>
+  <a href="#uchastvovat">Участвовать</a>
+  <a class="btn btn--primary" href="#uchastvovat">Стать участником</a>
+</div>
+
+<main id="top">
+
+  <!-- ============================================================
+       ГЕРОЙ
+       ============================================================ -->
+  <section class="hero">
+    <div class="video-wall" id="videoWall" aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div>
+        <span class="hero__badge">Запускаем первый выпуск</span>
+        <h1>Пиксель <em>Толк</em></h1>
+
+        <p class="hero__wordplay">
+          <span class="k">Talk</span> — это разговор. <span class="k">Толк</span> — это смысл.
+          Пиксель Толк — <span class="k">разговор со смыслом</span>.
+        </p>
+
+        <p class="hero__text">
+          Онлайн-круглые столы для диджитал-агентств. Тему первой встречи выберем вместе
+          с сообществом — напишите, что сейчас болит у вашего агентства.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#uchastvovat">Хочу участвовать</a>
+          <a class="btn btn--ghost" href="#vypusk">Первый выпуск</a>
+        </div>
+      </div>
+
+      <div class="hero__stats pix-corner" aria-hidden="true">
+        <div class="stat"><b>01</b><span>первый выпуск готовится</span></div>
+        <div class="stat"><b>3–6</b><span>гостей за столом</span></div>
+        <div class="stat"><b>60</b><span>минут живого эфира</span></div>
+        <div class="stat"><b>0</b><span>пустых слов (но это не точно)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ПЕРВЫЙ ВЫПУСК (анонс запуска)
+       ============================================================ -->
+  <section class="launch" id="vypusk">
+    <div class="wrap">
+      <span class="eyebrow">Анонс запуска</span>
+      <h2 class="section-title">Первый выпуск</h2>
+      <p class="section-sub">
+        Тему первой встречи выбираем вместе с сообществом — дата и гости анонсируются.
+      </p>
+
+      <div class="launch__grid">
+        <div class="launch__card pix-corner">
+          <span class="launch__label">Выпуск №01 · дата анонсируется</span>
+          <h3 class="launch__theme">Тема выбирается</h3>
+          <p class="launch__desc">
+            Первую встречу мы ещё не определили: тему выберем вместе с сообществом.
+            Предложите, что сейчас болит у вашего агентства, — и мы соберём самый
+            востребованный стол.
+          </p>
+          <div class="launch__meta">
+            <span class="tag">60 минут</span>
+            <span class="tag">живой эфир</span>
+            <span class="tag">3–6 гостей</span>
+            <span class="tag">вопросы зрителей</span>
+          </div>
+          <div class="launch__cta">
+            <a class="btn btn--primary" href="#uchastvovat">Предложить тему</a>
+          </div>
+        </div>
+
+        <div class="launch__guests">
+          <h3>Гости выпуска</h3>
+          <p class="note">Соберём 3–6 гостей. Имена объявим позже.</p>
+          <!-- Гости заполняются по мере подтверждения; раскомментируйте и отредактируйте -->
+          <div class="guest">
+            <div class="guest__avatar">?</div>
+            <div><div class="guest__name">Гость — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
+          </div>
+          <div class="guest">
+            <div class="guest__avatar">?</div>
+            <div><div class="guest__name">Гость — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
+          </div>
+          <div class="guest">
+            <div class="guest__avatar">?</div>
+            <div><div class="guest__name">Гость — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
+          </div>
+          <p style="margin-top:18px;font-size:13.5px;color:rgba(255,255,255,0.55)">
+            Хотите сесть за этот стол? <a href="#uchastvovat" style="color:var(--red);font-weight:700">Напишите нам</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       О ЧЁМ ГОВОРИМ
+       ============================================================ -->
+  <section id="temy">
+    <div class="wrap">
+      <span class="eyebrow">Тематика</span>
+      <h2 class="section-title">О чём говорим</h2>
+      <p class="section-sub">Только то, что реально влияет на агентства — никакой воды.</p>
+
+      <div class="topics__grid">
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">01</span>
+          <h3>Деньги и маржа</h3>
+          <p>Ценообразование, себестоимость часа и где агентство теряет прибыль.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">02</span>
+          <h3>Продажи и клиенты</h3>
+          <p>Как продавать дорого и удерживать клиентов дольше одного проекта.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">03</span>
+          <h3>Команда и процессы</h3>
+          <p>Оргструктура, найм и операционка без хаоса и выгорания.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">04</span>
+          <h3>Нейросети и инструменты</h3>
+          <p>Где AI реально экономит часы агентству, а где только шумит.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">05</span>
+          <h3>Продукт и рост</h3>
+          <p>Собственные продукты и масштабирование без потери качества.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">06</span>
+          <h3>Бренд и позиционирование</h3>
+          <p>Как выделяться, а не конкурировать ценой за каждого клиента.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">07</span>
+          <h3>Партнёрство</h3>
+          <p>Совместные проекты, субподряд и как находить надёжных партнёров.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">08</span>
+          <h3>Аналитика и данные</h3>
+          <p>Как мерить результат и доказывать клиенту ценность работы.</p>
+        </div>
+        <div class="topic pix-corner reveal">
+          <span class="topic__num">09</span>
+          <h3>Репутация и PR</h3>
+          <p>Кейсы, награды и как агентству зарабатывать имя на рынке.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ФОРМАТ
+       ============================================================ -->
+  <section class="format" id="format">
+    <div class="wrap">
+      <span class="eyebrow">Как это устроено</span>
+      <h2 class="section-title">Не вебинар и не лекция</h2>
+      <p class="section-sub">Живой разговор за одним столом, который оставляет после себя пользу.</p>
+
+      <div class="format__grid">
+        <div class="step reveal">
+          <h3>Собираем стол</h3>
+          <p>3–6 гостей: владельцы и руководители агентств, эксперты рынка.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Говорим по делу</h3>
+          <p>Модератор ведёт, гости спорят, зрители задают вопросы в чате.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Остаётся толк</h3>
+          <p>После эфира публикуем видео, презентации, расшифровку и саммари.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Кладём в копилку</h3>
+          <p>Каждый выпуск складывается в копилку материалов, к которым можно вернуться.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       АНОНСЫ БУДУЩИХ ВЫПУСКОВ
+       ============================================================ -->
+  <section id="anonsy">
+    <div class="wrap">
+      <span class="eyebrow">Что дальше</span>
+      <h2 class="section-title">Анонсы будущих выпусков</h2>
+      <p class="section-sub">Темы и заголовки в разработке — анонсируем по мере готовности.</p>
+
+      <div class="upcoming__grid">
+        <article class="upcoming pix-corner reveal">
+          <span class="upcoming__label">Выпуск №02</span>
+          <h3>Тема в разработке</h3>
+          <span class="upcoming__status">Заголовок появится позже</span>
+        </article>
+        <article class="upcoming pix-corner reveal">
+          <span class="upcoming__label">Выпуск №03</span>
+          <h3>Тема в разработке</h3>
+          <span class="upcoming__status">Заголовок появится позже</span>
+        </article>
+        <article class="upcoming pix-corner reveal">
+          <span class="upcoming__label">Выпуск №04</span>
+          <h3>Тема в разработке</h3>
+          <span class="upcoming__status">Заголовок появится позже</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ОБРАТНАЯ СВЯЗЬ / УЧАСТИЕ
+       ============================================================ -->
+  <section id="uchastvovat">
+    <div class="wrap">
+      <span class="eyebrow">Обратная связь</span>
+      <h2 class="section-title">Хотите участвовать?</h2>
+      <p class="section-sub">
+        Мы ищем гостей, партнёров и просто неравнодушных. Напишите на почту или в Telegram — вернёмся с ответом.
+      </p>
+
+      <div class="participate">
+        <ul class="participate__list">
+          <li><b>Стать гостем выпуска</b><span>Поделиться опытом и сесть за стол с коллегами.</span></li>
+          <li><b>Предложить тему</b><span>Рассказать, что сейчас болит у вашего агентства.</span></li>
+          <li><b>Стать партнёром</b><span>Поддержать серию и показаться аудитории агентств.</span></li>
+          <li><b>Просто следить</b><span>Получать анонсы и материалы новых выпусков.</span></li>
+        </ul>
+
+        <div class="participate__contacts">
+          <a class="contact-card js-email" href="#">
+            <span class="contact-card__label">Почта</span>
+            <span class="contact-card__value">…</span>
+          </a>
+          <a class="contact-card js-telegram" href="#" target="_blank" rel="noopener">
+            <span class="contact-card__label">тг</span>
+            <span class="contact-card__value">@…</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     ПОДВАЛ
+     ============================================================ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Пиксель Толк — наверх">
+          <svg class="brand__mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="0" width="6" height="1" fill="#CC0000"/>
+            <rect x="0" y="1" width="8" height="5" fill="#CC0000"/>
+            <rect x="1" y="6" width="6" height="1" fill="#CC0000"/>
+            <rect x="3" y="7" width="1" height="1" fill="#CC0000"/>
+            <rect x="2" y="2" width="4" height="1" fill="#fff"/>
+            <rect x="2" y="4" width="3" height="1" fill="#fff"/>
+          </svg>
+          <span class="brand__name" style="color:#fff">Пиксель <em>Толк</em></span>
+        </a>
+        <p class="footer__decode">Talk — разговор. Толк — смысл. Пиксель Толк — разговор со смыслом. Онлайн-круглые столы для диджитал-агентств.</p>
+      </div>
+
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#vypusk">Первый выпуск</a></li>
+          <li><a href="#temy">О чём говорим</a></li>
+          <li><a href="#format">Формат</a></li>
+          <li><a href="#anonsy">Анонсы</a></li>
+          <li><a href="#uchastvovat">Участвовать</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Связаться</h4>
+        <ul>
+          <li><a class="js-email" href="#">…</a></li>
+          <li>тг <a class="js-telegram" href="#" target="_blank" rel="noopener">@…</a></li>
+          <li><a href="#uchastvovat">Стать участником</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Пиксель Толк · <span class="hash">#ПиксельТолк</span></span>
+      <span>Разговор, в котором есть толк.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    "use strict";
+
+    /* ---------- Контакты (защита от спам-ботов) ----------
+       Адреса собираются из частей в JS: в HTML-исходнике цельного
+       email/телеграма нет, чтобы сканеры их не вытащили. ---------- */
+    var EMAIL = ["manager", "@", "pixelplus", ".", "ru"].join("");
+    var TG_USER = ["evgenia", "pixelplus"].join("");
+
+    document.querySelectorAll(".js-email").forEach(function (a) {
+      a.href = "mailto:" + EMAIL;
+      var v = a.querySelector(".contact-card__value");
+      if (v) { v.textContent = EMAIL; } else { a.textContent = EMAIL; }
+    });
+    document.querySelectorAll(".js-telegram").forEach(function (a) {
+      a.href = "https://t.me/" + TG_USER;
+      var v = a.querySelector(".contact-card__value");
+      if (v) { v.textContent = "@" + TG_USER; } else { a.textContent = "@" + TG_USER; }
+    });
+
+    /* ---------- Мобильное меню ---------- */
+    var burger = document.getElementById("burger");
+    var mobileNav = document.getElementById("mobileNav");
+    burger.addEventListener("click", function () {
+      mobileNav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", mobileNav.classList.contains("open"));
+    });
+    mobileNav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { mobileNav.classList.remove("open"); });
+    });
+
+    /* ---------- Появление при скролле ----------
+       Контент виден по умолчанию; .reveal-init добавляется только
+       когда анимация гарантированно отработает. ---------- */
+    var reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(function (r) {
+        r.classList.add("reveal-init");
+        io.observe(r);
+      });
+    }
+
+  })();
+</script>
+
+<!-- Стена онлайн-созвона: генерация и «живая» смена участников -->
+<script>
+  (function () {
+    "use strict";
+    var hero = document.querySelector(".hero");
+    var wall = document.getElementById("videoWall");
+    if (!hero || !wall) return;
+
+    var FIRST = ["Анна","Иван","Мария","Дмитрий","Елена","Сергей","Ольга","Алексей","Наталья","Павел","Ксения","Максим","Юлия","Артём","Дарья","Виктор","Полина","Роман","Татьяна","Григорий","Светлана","Никита","Алиса","Владимир"];
+    var LAST = ["К","С","П","Л","В","М","Н","Т","Р","Г","Б","Д","Ж","Ф","Х","Ш","Ц","Щ","Э","Ю","З","Ч"];
+    /* Набор реальных портретов (randomuser.me) для «видео-стены».
+       Если фото не загрузится — покажем цветную плашку с инициалом. */
+    var PHOTOS = [];
+    (function () {
+      for (var g = 0; g < 2; g++) {
+        var gender = g === 0 ? "men" : "women";
+        for (var n = 0; n < 100; n++) {
+          PHOTOS.push("https://randomuser.me/api/portraits/" + gender + "/" + n + ".jpg");
+        }
+      }
+      for (var i = PHOTOS.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = PHOTOS[i]; PHOTOS[i] = PHOTOS[j]; PHOTOS[j] = t;
+      }
+    })();
+    var photoIdx = 0;
+    function nextPhoto() { var u = PHOTOS[photoIdx % PHOTOS.length]; photoIdx++; return u; }
+
+    var FALLBACK_COLORS = ["#CC0000","#1D4ED8","#0F766E","#6D28D9","#9D174D","#334155","#A16207","#047857"];
+
+    function rand(n) { return Math.floor(Math.random() * n); }
+    function pick(a) { return a[rand(a.length)]; }
+
+    function micSvg(muted) {
+      var slash = muted ? '<line x1="3" y1="3" x2="21" y2="21" stroke="#FF6666" stroke-width="2.6" stroke-linecap="round"/>' : "";
+      return '<svg class="tile__mic' + (muted ? " tile__mic--muted" : "") + '" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor"/>' +
+        '<path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+        '<line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+        '<line x1="9" y1="22" x2="15" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+        slash + '</svg>';
+    }
+
+    /* Фолбэк при ошибке загрузки фото */
+    window.__ptFallback = function (img) {
+      var name = img.getAttribute("data-name") || "?";
+      var color = img.getAttribute("data-color") || "#CC0000";
+      var span = document.createElement("span");
+      span.className = "tile__fallback";
+      span.style.background = color;
+      span.textContent = name.charAt(0);
+      if (img.parentNode) img.parentNode.replaceChild(span, img);
+    };
+
+    function personData() {
+      var first = pick(FIRST), last = pick(LAST);
+      return {
+        name: first + " " + last + ".",
+        photo: nextPhoto(),
+        color: pick(FALLBACK_COLORS),
+        muted: Math.random() < 0.38
+      };
+    }
+
+    function tileInner(p) {
+      return '<img class="tile__photo" src="' + p.photo + '" alt="" loading="lazy" referrerpolicy="no-referrer"' +
+        ' data-name="' + p.name + '" data-color="' + p.color + '" onerror="__ptFallback(this)">' +
+        '<span class="tile__name">' + p.name + '</span>' +
+        micSvg(p.muted);
+    }
+
+    function renderTile(p) {
+      var d = document.createElement("div");
+      d.className = "tile" + (p.muted ? " tile--muted" : "");
+      d.innerHTML = tileInner(p);
+      return d;
+    }
+
+    var tiles = [];
+
+    function build() {
+      var w = hero.clientWidth, h = hero.clientHeight;
+      var col = Math.max(4, Math.round(w / 150));
+      var row = Math.max(4, Math.round(h / 96) + 1);
+      wall.style.gridTemplateColumns = "repeat(" + col + ", 1fr)";
+      wall.innerHTML = "";
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < col * row; i++) { frag.appendChild(renderTile(personData())); }
+      wall.appendChild(frag);
+      tiles = Array.prototype.slice.call(wall.children);
+    }
+
+    function swapTile(t) {
+      var p = personData();
+      t.className = "tile" + (p.muted ? " tile--muted" : "");
+      t.innerHTML = tileInner(p);
+    }
+
+    function tick() {
+      tiles.forEach(function (t) { t.classList.remove("speaking"); });
+      var n = 1 + rand(2);
+      for (var i = 0; i < n; i++) {
+        var t = tiles[rand(tiles.length)];
+        if (t) t.classList.add("speaking");
+      }
+      var swaps = 1 + rand(2);
+      for (var j = 0; j < swaps; j++) {
+        var s = tiles[rand(tiles.length)];
+        if (s) swapTile(s);
+      }
+    }
+
+    build();
+    setInterval(tick, 1300);
+    setInterval(build, 9000);
+
+    var rtime;
+    window.addEventListener("resize", function () {
+      clearTimeout(rtime);
+      rtime = setTimeout(build, 200);
+    });
+  })();
+</script>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114809739', 'ym');
+
+    ym(114809739, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114809739" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</body>
+</html>
