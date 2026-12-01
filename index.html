@@ -284,6 +284,7 @@
   .tile-card__title { font-size: 18px; font-weight: 800; color: var(--ink); }
   .tile-card__desc { color: var(--grey); font-size: 14px; }
   .tile-card__value { font-size: 20px; font-weight: 800; color: var(--ink); word-break: break-all; }
+  .tile-card__logo { display: block; height: 44px; width: auto; max-width: 100%; object-fit: contain; align-self: flex-start; }
   a.tile-card:hover .tile-card__title,
   a.tile-card:hover .tile-card__value { color: var(--red); }
 
@@ -653,11 +654,11 @@
 
       <div class="tiles tiles--2" style="margin-top:40px">
         <a class="tile-card" href="https://pixelinside.ru" target="_blank" rel="noopener">
-          <span class="tile-card__label">Подкаст</span>
+          <img class="tile-card__logo" src="https://pixelinside.ru/assets/img/logo-inside.svg" alt="" loading="lazy">
           <b class="tile-card__title">Пиксель Инсайд</b>
         </a>
         <a class="tile-card" href="https://pixelpodcast.ru" target="_blank" rel="noopener">
-          <span class="tile-card__label">Подкаст</span>
+          <img class="tile-card__logo" src="https://static.tildacdn.com/tild6138-3732-4665-b037-653436653562/PP.svg" alt="" loading="lazy">
           <b class="tile-card__title">Пиксель Подкаст</b>
         </a>
       </div>
