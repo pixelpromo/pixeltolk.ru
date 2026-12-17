@@ -302,6 +302,16 @@
   .upcoming__status { font-family: var(--font-mono); font-size: 11px; color: var(--red); text-transform: uppercase; letter-spacing: .12em; margin-top: 10px; }
   .upcoming h3 { font-size: 19px; font-weight: 800; margin: 12px 0; }
   .upcoming p { color: var(--grey); font-size: 14.5px; margin-top: auto; }
+  .upcoming__invite {
+    margin-top: 24px;
+    border: 1px dashed var(--red);
+    background: var(--red-soft);
+    padding: 18px 22px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .upcoming__invite a { color: var(--red); font-weight: 800; }
+  .upcoming__invite a:hover { text-decoration: underline; }
 
   /* ---------- Плитки-ссылки (участие, контакты, проекты, соцсети) ---------- */
   .tiles { display: grid; gap: 16px; }
@@ -508,7 +518,7 @@
       <span class="eyebrow">Анонс</span>
       <h2 class="section-title">Первый выпуск</h2>
       <p class="section-sub">
-        Приглашаем вас стать спикером круглого стола, посвящённого стратегии развития SMM на 2027 год.
+        Онлайн-круглый стол, посвящённый стратегии развития SMM на 2027 год.
       </p>
 
       <div class="launch__grid">
@@ -533,7 +543,7 @@
             <span class="tag">живой эфир</span>
           </div>
           <div class="launch__cta">
-            <a class="btn btn--primary" href="#uchastvovat">Стать спикером</a>
+            <a class="btn btn--primary" href="#uchastvovat">Напомнить о выпуске</a>
           </div>
         </div>
 
@@ -561,9 +571,6 @@
             <div class="guest__avatar">АД</div>
             <div><div class="guest__name">Анатолий Дубенчак</div><div class="guest__role">Модератор · Пиксель Плюс</div></div>
           </div>
-          <p style="margin-top:18px;font-size:13.5px;color:rgba(255,255,255,0.55)">
-            Хотите сесть за этот стол? <a href="#uchastvovat" style="color:var(--red);font-weight:700">Напишите нам</a>.
-          </p>
         </div>
       </div>
     </div>
@@ -683,6 +690,10 @@
           <h3>Тема в разработке</h3>
           <span class="upcoming__status">Заголовок появится позже</span>
         </article>
+      </div>
+
+      <div class="upcoming__invite">
+        Хотите стать спикером одного из будущих выпусков? <a href="#uchastvovat">Напишите нам</a>
       </div>
     </div>
   </section>
