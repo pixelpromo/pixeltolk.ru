@@ -220,6 +220,10 @@
   .launch__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
   .launch__theme { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; margin: 14px 0 16px; letter-spacing: -0.02em; }
   .launch__desc { color: rgba(255,255,255,0.78); font-size: 16px; }
+  .launch__themes { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .launch__themes li { position: relative; padding-left: 18px; font-size: 14.5px; color: rgba(255,255,255,0.82); }
+  .launch__themes li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: var(--red); }
+  .launch__themes b { color: #fff; font-weight: 700; }
   .launch__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .tag { font-family: var(--font-mono); font-size: 12px; border: 1px solid #333; color: #ccc; padding: 6px 10px; }
   .launch__cta { margin-top: 26px; }
@@ -418,7 +422,7 @@
     <div class="hero__overlay" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div>
-        <span class="hero__badge">Запускаем первый выпуск</span>
+        <span class="hero__badge">Первый выпуск · 23 декабря · 17:00</span>
         <h1>Пиксель <em>Толк</em></h1>
 
         <p class="hero__wordplay">
@@ -427,8 +431,8 @@
         </p>
 
         <p class="hero__text">
-          Онлайн-круглые столы для диджитал-агентств. Тему первой встречи выберем вместе
-          с сообществом — напишите, что сейчас болит у вашего агентства.
+          Онлайн-круглые столы для диджитал-агентств. Первый выпуск — 23 декабря в 17:00,
+          про стратегию развития SMM на 2027 год.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#uchastvovat">Хочу участвовать</a>
@@ -437,9 +441,9 @@
       </div>
 
       <div class="hero__stats pix-corner" aria-hidden="true">
-        <div class="stat"><b>01</b><span>первый выпуск готовится</span></div>
-        <div class="stat"><b>3–6</b><span>гостей за столом</span></div>
-        <div class="stat"><b>60</b><span>минут живого эфира</span></div>
+        <div class="stat"><b>23.12</b><span>декабря 2026 · 17:00</span></div>
+        <div class="stat"><b>4–5</b><span>спикеров за столом</span></div>
+        <div class="stat"><b>1,5</b><span>часа разговора</span></div>
         <div class="stat"><b>0</b><span>пустых слов (но это не точно)</span></div>
       </div>
     </div>
@@ -450,47 +454,57 @@
        ============================================================ -->
   <section class="launch" id="vypusk">
     <div class="wrap">
-      <span class="eyebrow">Анонс запуска</span>
+      <span class="eyebrow">Анонс</span>
       <h2 class="section-title">Первый выпуск</h2>
       <p class="section-sub">
-        Тему первой встречи выбираем вместе с сообществом — дата и гости анонсируются.
+        Приглашаем вас стать спикером круглого стола, посвящённого стратегии развития SMM на 2027 год.
       </p>
 
       <div class="launch__grid">
         <div class="launch__card pix-corner">
-          <span class="launch__label">Выпуск №01 · дата анонсируется</span>
-          <h3 class="launch__theme">Тема выбирается</h3>
+          <span class="launch__label">Выпуск №01 · 23 декабря 2026 · 17:00 (мск)</span>
+          <h3 class="launch__theme">Стратегия развития SMM на 2027 год</h3>
           <p class="launch__desc">
-            Первую встречу мы ещё не определили: тему выберем вместе с сообществом.
-            Предложите, что сейчас болит у вашего агентства, — и мы соберём самый
-            востребованный стол.
+            Основная цель встречи — обсудить насущные вопросы индустрии и выработать ориентиры
+            для агентств и клиентов в условиях меняющегося законодательства и новых трендов.
           </p>
+
+          <ul class="launch__themes">
+            <li><b>Регуляторные риски.</b> Возможные запреты на рекламу в Telegram и YouTube, их влияние на рынок.</li>
+            <li><b>Тренды 2027.</b> Чего ожидать, на какие форматы и площадки делать ставку.</li>
+            <li><b>Практические рекомендации.</b> Как выстраивать стратегию развития соцсетей агентствам и клиентам.</li>
+          </ul>
+
           <div class="launch__meta">
-            <span class="tag">60 минут</span>
+            <span class="tag">4–5 спикеров</span>
+            <span class="tag">1,5 часа</span>
+            <span class="tag">5–7 вопросов</span>
             <span class="tag">живой эфир</span>
-            <span class="tag">3–6 гостей</span>
-            <span class="tag">вопросы зрителей</span>
           </div>
           <div class="launch__cta">
-            <a class="btn btn--primary" href="#uchastvovat">Предложить тему</a>
+            <a class="btn btn--primary" href="#uchastvovat">Стать спикером</a>
           </div>
         </div>
 
         <div class="launch__guests">
-          <h3>Гости выпуска</h3>
-          <p class="note">Соберём 3–6 гостей. Имена объявим позже.</p>
-          <!-- Гости заполняются по мере подтверждения; раскомментируйте и отредактируйте -->
+          <h3>Спикеры</h3>
+          <p class="note">Соберём 4–5 спикеров и подготовили 5–7 коротких вопросов. Имена объявим позже.</p>
+          <!-- Спикеры заполняются по мере подтверждения -->
           <div class="guest">
             <div class="guest__avatar">?</div>
-            <div><div class="guest__name">Гость — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
+            <div><div class="guest__name">Спикер — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
           </div>
           <div class="guest">
             <div class="guest__avatar">?</div>
-            <div><div class="guest__name">Гость — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
+            <div><div class="guest__name">Спикер — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
           </div>
           <div class="guest">
             <div class="guest__avatar">?</div>
-            <div><div class="guest__name">Гость — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
+            <div><div class="guest__name">Спикер — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
+          </div>
+          <div class="guest">
+            <div class="guest__avatar">?</div>
+            <div><div class="guest__name">Спикер — пока неизвестно</div><div class="guest__role">анонсируем позже</div></div>
           </div>
           <p style="margin-top:18px;font-size:13.5px;color:rgba(255,255,255,0.55)">
             Хотите сесть за этот стол? <a href="#uchastvovat" style="color:var(--red);font-weight:700">Напишите нам</a>.
@@ -571,7 +585,7 @@
       <div class="format__grid">
         <div class="step reveal">
           <h3>Собираем стол</h3>
-          <p>3–6 гостей: владельцы и руководители агентств, эксперты рынка.</p>
+          <p>4–5 спикеров: владельцы и руководители агентств, эксперты рынка.</p>
         </div>
         <div class="step reveal">
           <h3>Говорим по делу</h3>
