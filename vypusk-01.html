@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пиксель Толк № 1 — каким будет SMM в 2027 году</title>
+<meta name="description" content="Первый выпуск онлайн-круглого стола «Пиксель Толк»: запрет рекламы в Telegram и YouTube с 1 января 2027, перераспределение бюджетов, AI и юридическая гигиена.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='6' height='1' fill='%23CC0000'/%3E%3Crect x='0' y='1' width='8' height='5' fill='%23CC0000'/%3E%3Crect x='1' y='6' width='6' height='1' fill='%23CC0000'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%23CC0000'/%3E%3Crect x='2' y='2' width='4' height='1' fill='%23fff'/%3E%3Crect x='2' y='4' width='3' height='1' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --red: #CC0000;
+    --red-dark: #A30000;
+    --red-bright: #FF4D4D;
+    --red-soft: #FFEDED;
+    --ink: #0A0A0A;
+    --ink-soft: #3B3B3B;
+    --grey: #6F6A64;
+    --line: #E7E1DB;
+    --paper: #FFFFFF;
+    --paper-dim: #F7F4F1;
+    --green: #16A34A;
+    --green-dark: #15803D;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    --shadow: 0 18px 40px -22px rgba(10, 10, 10, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img, svg, iframe { display: block; }
+  ul { list-style: none; }
+  .wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--red); display: inline-flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--red); }
+  h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; }
+  .section-title { font-size: clamp(26px, 4.2vw, 42px); font-weight: 800; }
+  .section-sub { color: var(--grey); font-size: 16.5px; margin-top: 12px; max-width: 68ch; }
+  section { padding: 72px 0; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px;
+    font-size: 15px; font-weight: 700; line-height: 1; border: 1px solid var(--ink); border-radius: 0;
+    cursor: pointer; transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn--primary { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 4px 4px 0 0 var(--ink); }
+  .btn--primary:hover { background: var(--red-dark); transform: translate(-1px,-1px); box-shadow: 6px 6px 0 0 var(--ink); }
+  .btn--green { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 4px 4px 0 0 var(--ink); }
+  .btn--green:hover { background: var(--green-dark); transform: translate(-1px,-1px); box-shadow: 6px 6px 0 0 var(--ink); }
+  .btn--ghost { background: transparent; color: var(--ink); }
+  .btn--ghost:hover { background: var(--ink); color: #fff; }
+
+  /* Шапка */
+  header.site { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .site__bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand__mark { width: 32px; height: 32px; flex: none; }
+  .brand__name { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+  .brand__name em { font-style: normal; color: var(--red); }
+  .site__nav { display: flex; align-items: center; gap: 18px; }
+  .site__nav a { font-size: 14.5px; font-weight: 600; color: var(--ink-soft); }
+  .site__nav a:hover { color: var(--red); }
+  .site__nav .btn { padding: 10px 16px; font-size: 13.5px; }
+
+  /* Герой */
+  .hero { padding: 64px 0 40px; background:
+    linear-gradient(to right, rgba(10,10,10,0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10,10,10,0.035) 1px, transparent 1px), var(--paper);
+    background-size: 24px 24px; }
+  .hero h1 { font-size: clamp(34px, 5.4vw, 62px); font-weight: 800; margin-top: 18px; }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero__meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); color: var(--ink-soft); padding: 6px 10px; }
+  .speakers { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .speaker { border: 1px solid var(--line); background: #fff; padding: 14px 16px; display: flex; gap: 11px; align-items: center; }
+  .speaker__avatar { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--red-soft); color: var(--red); display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+  .speaker--mod .speaker__avatar { background: var(--red); color: #fff; }
+  .speaker b { display: block; font-size: 14.5px; }
+  .speaker span { font-size: 12.5px; color: var(--grey); }
+
+  /* Видео */
+  .video { padding: 24px 0 0; }
+  .video__frame { position: relative; aspect-ratio: 16/9; background: #0B0B0B; }
+  .video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video__alt { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Контентные секции */
+  .block { background: #fff; }
+  .block--dim { background: var(--paper-dim); }
+  .lead { font-size: 18px; color: var(--ink-soft); max-width: 74ch; }
+
+  .tezisy { counter-reset: t; display: grid; gap: 12px; margin-top: 28px; }
+  .tezisy li { counter-increment: t; position: relative; padding: 16px 18px 16px 52px; border: 1px solid var(--line); background: #fff; }
+  .tezisy li::before { content: counter(t); position: absolute; left: 16px; top: 15px; font-family: var(--font-mono); font-weight: 800; color: var(--red); }
+  .tezisy b { display: block; margin-bottom: 4px; }
+
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .card { border: 1px solid var(--line); background: #fff; padding: 24px; }
+  .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+  .card ul { list-style: disc; padding-left: 18px; }
+  .card ul li { margin-bottom: 8px; color: var(--ink-soft); font-size: 14.5px; }
+  .card .kicker { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--red); margin-bottom: 8px; }
+
+  .list-check { margin-top: 22px; display: grid; gap: 10px; }
+  .list-check li { position: relative; padding-left: 24px; color: var(--ink-soft); }
+  .list-check li::before { content: ""; position: absolute; left: 0; top: 8px; width: 9px; height: 9px; background: var(--red); }
+
+  table.facts { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14.5px; }
+  table.facts th, table.facts td { text-align: left; padding: 12px 14px; border: 1px solid var(--line); vertical-align: top; }
+  table.facts th { background: var(--ink); color: #fff; font-size: 13px; }
+  table.facts tr:nth-child(even) td { background: #faf7f5; }
+
+  /* Цитаты */
+  .quotes { display: grid; gap: 20px; margin-top: 28px; }
+  .quote { border-left: 4px solid var(--red); background: #fff; border: 1px solid var(--line); border-left-width: 4px; border-left-color: var(--red); padding: 22px 24px; }
+  .quote blockquote { font-size: 17px; font-weight: 600; margin: 6px 0 10px; }
+  .quote figcaption { font-family: var(--font-mono); font-size: 13px; color: var(--red); }
+  .quote p { color: var(--ink-soft); font-size: 14.5px; margin-top: 10px; }
+  .quote p b { color: var(--ink); }
+
+  /* Шаги */
+  .steps { display: grid; gap: 16px; margin-top: 28px; }
+  .step { border: 1px solid var(--line); border-top: 4px solid var(--red); background: #fff; padding: 24px; }
+  .step h3 { font-size: 19px; font-weight: 800; }
+  .step .why { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--red); margin-bottom: 8px; }
+  .step ul { list-style: disc; padding-left: 18px; margin-top: 8px; }
+  .step ul li { margin-bottom: 7px; color: var(--ink-soft); font-size: 14.5px; }
+  .step .kpi { margin-top: 12px; font-size: 13.5px; color: var(--grey); border-top: 1px dashed var(--line); padding-top: 10px; }
+
+  .takeaway { background: var(--ink); color: #fff; }
+  .takeaway p { font-size: 17px; max-width: 80ch; color: rgba(255,255,255,0.85); }
+  .takeaway b { color: var(--red-bright); }
+
+  footer.site { background: var(--ink); color: #fff; padding: 44px 0 30px; }
+  .footer__bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .footer__bar .brand__name { color: #fff; }
+  .footer__links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .footer__links a { color: #ccc; font-size: 14px; }
+  .footer__links a:hover { color: var(--red); }
+
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; }
+    section { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site__bar">
+    <a class="brand" href="index.html" aria-label="Пиксель Толк — на главную">
+      <svg class="brand__mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="0" width="6" height="1" fill="#CC0000"/><rect x="0" y="1" width="8" height="5" fill="#CC0000"/><rect x="1" y="6" width="6" height="1" fill="#CC0000"/><rect x="3" y="7" width="1" height="1" fill="#CC0000"/><rect x="2" y="2" width="4" height="1" fill="#fff"/><rect x="2" y="4" width="3" height="1" fill="#fff"/>
+      </svg>
+      <span class="brand__name">Пиксель <em>Толк</em></span>
+    </a>
+    <nav class="site__nav">
+      <a href="index.html">← На главную</a>
+      <a class="btn btn--green" href="https://forms.yandex.ru/u/6b24deb6aeb3521687550779/" target="_blank" rel="noopener">Подписаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Пиксель Толк · Выпуск № 1</span>
+      <h1>Каким будет <em>SMM</em> в 2027 году</h1>
+      <div class="hero__meta">
+        <span class="tag">23 декабря 2026</span>
+        <span class="tag">онлайн-круглый стол</span>
+        <span class="tag">~60 минут</span>
+        <span class="tag">запись эфира</span>
+      </div>
+
+      <div class="speakers">
+        <div class="speaker speaker--mod">
+          <div class="speaker__avatar">АД</div>
+          <div><b>Анатолий Дубенчак</b><span>Ведущий · основатель «Пиксель Плюс»</span></div>
+        </div>
+        <div class="speaker">
+          <div class="speaker__avatar">СС</div>
+          <div><b>Сергей Стукалов</b><span>Основатель «Реактив медиа»</span></div>
+        </div>
+        <div class="speaker">
+          <div class="speaker__avatar">ИМ</div>
+          <div><b>Илья Могилевцев</b><span>Сооснователь «О’Смысле», «Ural Marketing Community»</span></div>
+        </div>
+        <div class="speaker">
+          <div class="speaker__avatar">АМ</div>
+          <div><b>Александр Михайлов</b><span>Руководитель отдела SMM «Пиксель Плюс»</span></div>
+        </div>
+        <div class="speaker">
+          <div class="speaker__avatar">МК</div>
+          <div><b>Мария Кост</b><span>Основатель SMM-агентства «Кости»</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="video">
+    <div class="wrap">
+      <div class="video__frame">
+        <iframe src="https://www.youtube.com/embed/zmWIF-CYEoI" title="Пиксель Толк № 1 — каким будет SMM в 2027 году" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video__alt">
+        <a class="btn btn--ghost" href="https://www.youtube.com/watch?v=zmWIF-CYEoI" target="_blank" rel="noopener">Смотреть на YouTube</a>
+        <a class="btn btn--ghost" href="https://vkvideo.ru/live-28867919_456239304" target="_blank" rel="noopener">Смотреть на VK Video</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow">О чём выпуск</span>
+      <h2 class="section-title">Паники нет — есть перераспределение</h2>
+      <p class="section-sub lead">
+        Первый «Пиксель Толк» — круглый стол для агентского рынка. Повод: с 1 января 2027 года реклама
+        в Telegram и YouTube запрещена (ограничения начались ещё в апреле). Вопрос — что будет с SMM,
+        куда пойдут бюджеты и как агентствам жить в 2027-м. Главный тон выпуска: «нестабильность стала
+        новой стабильностью».
+      </p>
+
+      <ol class="tezisy">
+        <li><b>Кризиса не ждут.</b> Запрет — не конец SMM, а перераспределение бюджетов и форматов. У МСП в регионах Telegram и YouTube вообще не были основными каналами.</li>
+        <li><b>Перформанс уйдёт, имидж останется.</b> Перформанс-бюджеты побегут в ВК, ОК, TikTok, контекст и retail media. Имиджевые и репутационные — останутся в Telegram: там «десятки миллиардов корпоративной повестки».</li>
+        <li><b>Telegram станет «абсолютно нативным».</b> Прямая реклама → сложные нативные форматы. Требования к агентствам растут — от контента по рубрикатору к серьёзному креативу.</li>
+        <li><b>У 20% клиентов нет альтернативы Telegram.</b> Информационная безопасность, B2B-услуги, продажи акционерам и собственникам — их аудитория физически только там.</li>
+        <li><b>Главный риск — не пост, а «распространение».</b> Закреплённый пост, действующий промокод, новый просмотр — признаки актуальной рекламы. Рынок ждёт 2–5 показательных кейсов.</li>
+        <li><b>AI не даёт иксов.</b> Исследования: +0,03% капитализации. «Не внедришь — потеряешь себя на рынке, внедришь — останешься там же, где был».</li>
+        <li><b>«Ощущение экономии» вместо экономии.</b> Замена видеопродакшна генерацией вышла дороже живых съёмок. Малый бизнес теряет эффективность в 100% случаев.</li>
+        <li><b>Дифференциация — в креативе и спецпроектах.</b> Живой контент с реальным лицом выигрывает, пока все «выглядят на одно лицо».</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block block--dim">
+    <div class="wrap">
+      <span class="eyebrow">Три блока разговора</span>
+      <h2 class="section-title">Главное из эфира</h2>
+      <div class="cols">
+        <div class="card">
+          <span class="kicker">Блок 1 · Каналы и бюджеты</span>
+          <h3>Что будет после 1 января</h3>
+          <ul>
+            <li><b>Инстаграм — прецедент:</b> запретили, все побегали и вернулись. Строгость закона компенсируется слабым контролем.</li>
+            <li>Деньги уходят в ВК и ОК (особенно в регионах), TikTok, retail media (Ozon, Авито, Магнит, X5), контекст.</li>
+            <li>В Telegram остаются имидж, HR-бренд, B2B, инфобез — работают хуже, но альтернатив нет.</li>
+            <li>Охваты в Telegram уже просели в 2–3 раза (ноябрь, данные Медиалогии).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="kicker">Блок 2 · AI</span>
+          <h3>Вызов и разочарование года</h3>
+          <ul>
+            <li>Клиент с ChatGPT: «я сам нагенерю» — агентству приходится объяснять ценность.</li>
+            <li>Кейсы: AI-стратегия за 50 тыс. → маркетолог уволен; аватар вместо лица → 100 просмотров.</li>
+            <li>ИИ вместо продакшна вышел дороже живых съёмок (промт-инженер, токены, перегенерации).</li>
+            <li>Боты в поддержке роняют NPS (до −90%). AI — гигиена, а не серебряная пуля.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="kicker">Блок 3 · Юридическая гигиена</span>
+          <h3>Что делать до 1 января</h3>
+          <ul>
+            <li>Опасно «распространение»: закреп, действующий промокод, растущий счётчик просмотров.</li>
+            <li>ФАС делает контрольную закупку — «не отобьётесь».</li>
+            <li>Клиенту нужны не каналы, а охваты, узнаваемость и заявки.</li>
+            <li>Агентство становится юристом и психологом для клиента.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow">Прогноз на 2027</span>
+      <h2 class="section-title">К чему готовиться</h2>
+      <ul class="list-check">
+        <li><b>Нестабильность — новая стабильность.</b> Каналы будут ломаться и дальше.</li>
+        <li><b>Натив вместо прямой рекламы</b> — в Telegram, но с юридической осторожностью.</li>
+        <li><b>Перформанс — на другие площадки, имидж — остаётся.</b></li>
+        <li><b>Креатив и спецпроекты</b> — единственная зона, где агентство незаменимо.</li>
+        <li><b>AI — гигиена, не серебряная пуля.</b> Обещать иксы нельзя, «остаться на плаву» — можно.</li>
+        <li><b>Юридическая грамотность — базовая компетенция</b> каждого специалиста.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block block--dim">
+    <div class="wrap">
+      <span class="eyebrow">Цифры выпуска</span>
+      <h2 class="section-title">10 фактов в числах</h2>
+      <table class="facts">
+        <tr><th>Факт</th><th>Значение</th></tr>
+        <tr><td>Запрет рекламы в Telegram и YouTube</td><td>с 1 января 2027</td></tr>
+        <tr><td>Ограничения начались</td><td>с апреля 2026</td></tr>
+        <tr><td>Перформанс-бюджеты Telegram</td><td>десятки миллиардов, уходят первыми</td></tr>
+        <tr><td>Клиенты без альтернативы Telegram</td><td>~20% (B2B, инфобез, топ-менеджмент)</td></tr>
+        <tr><td>Падение охватов в Telegram (ноябрь, Медиалогия)</td><td>в 2–3 раза</td></tr>
+        <tr><td>Прирост капитализации от AI (исследования)</td><td>0,03%</td></tr>
+        <tr><td>Падение NPS при ботах в поддержке</td><td>до −90%</td></tr>
+        <tr><td>Кейс «ИИ вместо продакшна»</td><td>ролик дороже живых съёмок</td></tr>
+        <tr><td>Кейс «аватар»</td><td>чек 500 тыс. → 100 просмотров</td></tr>
+        <tr><td>Кейс «ИИ-контент»</td><td>бюджет 50 тыс. → маркетолог уволен через 2 месяца</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow">Кому смотреть</span>
+      <h2 class="section-title">Выжимка под вашу роль</h2>
+      <ul class="list-check">
+        <li><b>Руководителям агентств</b> — карта бюджетов и каналов на 2027.</li>
+        <li><b>SMM-командам</b> — юридический чек-лист и как работать с клиентами, которые «хотят в Telegram».</li>
+        <li><b>Владельцам бизнеса</b> — трезвая оценка AI: где он экономит, а где только кажется.</li>
+        <li><b>Тем, кто продаёт</b> — как отвечать на «я сам нагенерю с ИИ».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block block--dim">
+    <div class="wrap">
+      <span class="eyebrow">ТОП-5 фактов</span>
+      <h2 class="section-title">Главные мысли эфира</h2>
+
+      <div class="quotes">
+        <div class="quote"><blockquote>Запрет рекламы в Telegram и YouTube с 1 января 2027 — рынок ждёт не кризис, а перераспределение.</blockquote>
+          <p>Массового обвала не будет: у МСП в регионах Telegram и YouTube не были основными каналами, а там, где были, — аудитория остаётся. Кто планирует бюджеты и форматы заранее, забирает клиентов тех, кто ждёт «как оно устоится».</p>
+        </div>
+        <div class="quote"><blockquote>Перформанс уходит, имидж остаётся: десятки миллиардов корпоративной повестки никуда не денутся.</blockquote>
+          <p>Перформанс бежит в ВК, ОК, TikTok, контекст и retail media. Имиджевые и репутационные бюджеты остаются: в Telegram сидит корпоративная повестка. Около 20% клиентов вообще не имеют альтернативы Telegram.</p>
+        </div>
+        <div class="quote"><blockquote>Главный юридический риск — не пост, а «распространение»: закреп, промокод и лишний просмотр.</blockquote>
+          <p>Пост закреплён, рилс закреплён, счётчик растёт — контент «распространяется». Самое опасное — коммерчески активные действия: действующий промокод или оффер. Программа минимум — убрать всё коммерчески актуальное до 1 января.</p>
+        </div>
+        <div class="quote"><blockquote>AI не даёт иксов: +0,03% капитализации и формула «спасательного круга».</blockquote>
+          <p>Исследования дают +0,03% прироста капитализации, боты в поддержке роняют NPS. AI — спасательный круг, чтобы остаться на плаву, а не кнопка «бабло». Кто обещает клиенту иксы от AI, продаёт ожидание, которое не сбудется.</p>
+        </div>
+        <div class="quote"><blockquote>«Ощущение экономии» вместо экономии: генерация вышла дороже живого продакшна.</blockquote>
+          <p>Промышленный холдинг решил заменить видеопродакшн генерацией — ролик стал дороже живых съёмок. Малый бизнес теряет эффективность в 100% случаев, большой — не экономит вообще. Освободившееся время стоит вкладывать в креатив.</p>
+        </div>
+        <div class="quote"><blockquote>Дифференциация только одна: креатив, спецпроекты и живой контент.</blockquote>
+          <p>Пока все «генерируют картинки», все выглядят на одно лицо — реальный контент с реальным лицом уже выигрывает. Если AI уравнивает производство, премию забирает тот, кто умеет придумывать и упаковывать.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:34px;font-size:20px;font-weight:800">Три вывода для агентства</h3>
+      <ol class="tezisy" style="margin-top:16px">
+        <li><b>Бюджеты не исчезают — они переезжают.</b> Вопрос не «что мы потеряем», а «кто первым научится продавать ВК, ОК, retail media и натив».</li>
+        <li><b>Юридическая гигиена становится платной услугой.</b> Ревизия контента, чек-листы, работа с юристами клиента — то, за что готовы платить в 2027-м.</li>
+        <li><b>AI — гигиена, креатив — деньги.</b> Внедрять AI нужно, чтобы не отстать, но продавать нужно креатив и спецпроекты.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow">Цитаты и выводы</span>
+      <h2 class="section-title">Пять цитат из эфира</h2>
+
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>«Нестабильность стала новой стабильностью. Пора привыкнуть, что постоянно что-то меняется с нашими каналами, которые работали».</blockquote>
+          <figcaption>— Мария Кост, SMM-агентство «Кости»</figcaption>
+          <p><b>Вывод:</b> строить стратегию «переждать запрет» бессмысленно. Нужна не антикризисная кампания, а постоянная функция: мониторинг правил + быстрая пересборка каналов.</p>
+        </figure>
+        <figure class="quote">
+          <blockquote>«Люди побегали по разным платформам, не нашли альтернативы и начали возвращаться. В итоге строгость закона компенсируется слабым контролем».</blockquote>
+          <figcaption>— Сергей Стукалов, «Реактив медиа»</figcaption>
+          <p><b>Вывод:</b> «слабый контроль» — не разрешение нарушать, а окно неопределённости на полгода. Разумная позиция: натив и юридическая чистота как продукт, а не «заложим штраф в смету».</p>
+        </figure>
+        <figure class="quote">
+          <blockquote>«Если вы не внедрите AI, вы потеряете себя на рынке. Если внедрите — просто останетесь там же, где были. Никакой дополнительной капитализации».</blockquote>
+          <figcaption>— Сергей Стукалов, «Реактив медиа»</figcaption>
+          <p><b>Вывод:</b> перестаньте продавать AI как источник иксов. Честная рамка 2027-го: AI нужен, чтобы не потерять маржу, но прибыль приносят креатив, спецпроекты и скорость решений.</p>
+        </figure>
+        <figure class="quote">
+          <blockquote>«Клиенту не нужна реклама в Телеге, Инстаграме или Ютубе сама по себе. Ему нужны охваты, узнаваемость, заявки, продажи».</blockquote>
+          <figcaption>— Мария Кост, SMM-агентство «Кости»</figcaption>
+          <p><b>Вывод:</b> пока агентство продаёт «канал», любой запрет убивает продажу. Когда продаёт охват и заявки, запрет канала — просто смена инструмента: не «мы не можем в Telegram», а «достигаем цели так-то и так-то».</p>
+        </figure>
+        <figure class="quote">
+          <blockquote>«Надо сесть на сторону инспектора Роскомнадзора. Если у вас промокод действует в январе и пост на месте — вы уже не отобьётесь».</blockquote>
+          <figcaption>— Илья Могилевцев, «О’Смысле»</figcaption>
+          <p><b>Вывод:</b> ревизия контента — не разовая уборка, а новая услуга. Чек-лист, регламент по маркировке и обучение команды юридической грамотности — то, за что клиент готов платить отдельно.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block--dim">
+    <div class="wrap">
+      <span class="eyebrow">Дорожная карта</span>
+      <h2 class="section-title">ТОП-3 следующих шага на 2027</h2>
+
+      <div class="steps">
+        <div class="step">
+          <span class="why">Шаг №1 · До 1 января (2 недели)</span>
+          <h3>Юридический аудит и чистка контента</h3>
+          <ul>
+            <li>Составить реестр клиентов с рекламой и интеграциями в Telegram, YouTube и Instagram.</li>
+            <li>Снять закрепы, удалить или переписать посты с действующими промокодами и офферами.</li>
+            <li>Зафиксировать регламент: что считаем нативом, что рекламой, как маркируем.</li>
+            <li>Подготовить клиентам письмо-уведомление: что проверили, что сделали, какие риски остались.</li>
+            <li>Отдельно проверить YouTube — старый ролик может всплыть в рекомендациях.</li>
+          </ul>
+          <p class="kpi"><b>KPI:</b> 100% клиентов с аудитом; ноль действующих промокодов в старом контенте; подписанный регламент по нативу.</p>
+        </div>
+        <div class="step">
+          <span class="why">Шаг №2 · Январь–февраль (1 месяц)</span>
+          <h3>Перераспределить бюджеты и каналы</h3>
+          <ul>
+            <li>По топ-20 клиентам собрать план миграции: куда едет перформанс, что остаётся в Telegram.</li>
+            <li>Проработать «клиентов без альтернативы»: натив, органика, легальные механики.</li>
+            <li>Собрать КП «Перераспределение 2027»: не «мы потеряли канал», а «вот новая карта охватов и прогноз по заявкам».</li>
+            <li>Подготовить ответ на «почему нельзя заложить штраф в бюджет».</li>
+            <li>Проверить региональные команды: ВК и ОК — база, но ниже юридическая грамотность.</li>
+          </ul>
+          <p class="kpi"><b>KPI:</b> планы миграции по топ-20 клиентам; доля бюджета вне Telegram/YouTube выросла; пакет «Перераспределение 2027» продан.</p>
+        </div>
+        <div class="step">
+          <span class="why">Шаг №3 · Квартал</span>
+          <h3>Собрать продукт «креатив + AI-гигиена»</h3>
+          <ul>
+            <li>Выделить креативную команду под спецпроекты и активации с отдельным планом продаж.</li>
+            <li>Внедрить AI в рутину: отчёты, аналитика, черновики, ресайзы. Метрика — сэкономленные часы.</li>
+            <li>Запретить продажу «иксов от AI»: честно разделять, где AI экономит, а где нет.</li>
+            <li>Назначить ответственного за compliance и обучить команду юридической грамотности.</li>
+            <li>Сделать внутренний кейс «живой контент против нейрослопа».</li>
+          </ul>
+          <p class="kpi"><b>KPI:</b> N спецпроектов продано; сэкономленные часы на рутине; ноль штрафов; оформленный кейс «живой контент vs генерация».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="takeaway">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#fff"><span style="width:9px;height:9px;background:var(--red);display:inline-block"></span> Итог</span>
+      <h2 class="section-title" style="margin-top:14px">2027 — не про каналы, а про роль агентства</h2>
+      <p style="margin-top:16px">
+        Каналы будут ломаться и переезжать, AI — дешеветь, законы — ужесточаться. Остаются три вещи, за которые
+        платят: <b>понимание цели клиента</b> (охваты, заявки, продажи), <b>креатив</b>, который нельзя сгенерировать,
+        и <b>юридическая ответственность</b>, которую клиент не хочет нести сам. AI и запреты не дают иксов — они дают
+        возможность остаться на плаву. Иксы дают те, кто в это время придумывает.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer__bar">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="0" width="6" height="1" fill="#CC0000"/><rect x="0" y="1" width="8" height="5" fill="#CC0000"/><rect x="1" y="6" width="6" height="1" fill="#CC0000"/><rect x="3" y="7" width="1" height="1" fill="#CC0000"/><rect x="2" y="2" width="4" height="1" fill="#fff"/><rect x="2" y="4" width="3" height="1" fill="#fff"/>
+      </svg>
+      <span class="brand__name">Пиксель <em>Толк</em></span>
+    </a>
+    <div class="footer__links">
+      <a href="index.html">На главную</a>
+      <a href="index.html#anonsy">Анонсы будущих выпусков</a>
+      <a href="https://forms.yandex.ru/u/6b24deb6aeb3521687550779/" target="_blank" rel="noopener">Подписаться</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
