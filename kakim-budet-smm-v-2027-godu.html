@@ -30,7 +30,7 @@
   body { font-family: var(--font-sans); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   img, svg, iframe { display: block; }
-  ul { list-style: none; }
+  ul, ol { list-style: none; }
   .wrap { width: min(1080px, 92vw); margin: 0 auto; }
 
   .eyebrow {
@@ -76,18 +76,23 @@
   .hero h1 em { font-style: normal; color: var(--red); }
   .hero__meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
   .tag { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); color: var(--ink-soft); padding: 6px 10px; }
-  .speakers { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  .speaker { border: 1px solid var(--line); background: #fff; padding: 14px 16px; display: flex; gap: 11px; align-items: center; }
-  .speaker__avatar { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--red-soft); color: var(--red); display: grid; place-items: center; font-weight: 800; font-size: 12px; }
-  .speaker--mod .speaker__avatar { background: var(--red); color: #fff; }
-  .speaker b { display: block; font-size: 14.5px; }
-  .speaker span { font-size: 12.5px; color: var(--grey); }
+  .speakers { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .speaker { border: 1px solid var(--line); background: #fff; padding: 16px; display: flex; gap: 13px; align-items: center; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
+  .speaker:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--red); }
+  .speaker__avatar { width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+  .speaker__tag { display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; background: var(--red); color: #fff; padding: 2px 7px; margin-bottom: 5px; }
+  .speaker b { display: block; font-size: 15px; }
+  .speaker span { font-size: 12.5px; color: var(--grey); line-height: 1.4; }
 
   /* Видео */
   .video { padding: 24px 0 0; }
   .video__frame { position: relative; aspect-ratio: 16/9; background: #0B0B0B; }
   .video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .video__alt { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .toc { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .toc__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-right: 2px; }
+  .toc a { font-size: 14px; font-weight: 600; color: var(--ink); border: 1px solid var(--line); background: #fff; padding: 8px 14px; transition: border-color .12s ease, color .12s ease; }
+  .toc a:hover { border-color: var(--red); color: var(--red); }
 
   /* Контентные секции */
   .block { background: #fff; }
@@ -179,24 +184,24 @@
       </div>
 
       <div class="speakers">
-        <div class="speaker speaker--mod">
-          <div class="speaker__avatar">АД</div>
-          <div><b>Анатолий Дубенчак</b><span>Ведущий · основатель «Пиксель Плюс»</span></div>
+        <div class="speaker">
+          <div class="speaker__avatar" style="background:#CC0000">АД</div>
+          <div><span class="speaker__tag">Ведущий</span><b>Анатолий Дубенчак</b><span>Основатель «Пиксель Плюс»</span></div>
         </div>
         <div class="speaker">
-          <div class="speaker__avatar">СС</div>
+          <div class="speaker__avatar" style="background:#1D4ED8">СС</div>
           <div><b>Сергей Стукалов</b><span>Основатель «Реактив медиа»</span></div>
         </div>
         <div class="speaker">
-          <div class="speaker__avatar">ИМ</div>
+          <div class="speaker__avatar" style="background:#0F766E">ИМ</div>
           <div><b>Илья Могилевцев</b><span>Сооснователь «О’Смысле», «Ural Marketing Community»</span></div>
         </div>
         <div class="speaker">
-          <div class="speaker__avatar">АМ</div>
+          <div class="speaker__avatar" style="background:#6D28D9">АМ</div>
           <div><b>Александр Михайлов</b><span>Руководитель отдела SMM «Пиксель Плюс»</span></div>
         </div>
         <div class="speaker">
-          <div class="speaker__avatar">МК</div>
+          <div class="speaker__avatar" style="background:#B45309">МК</div>
           <div><b>Мария Кост</b><span>Основатель SMM-агентства «Кости»</span></div>
         </div>
       </div>
@@ -212,10 +217,22 @@
         <a class="btn btn--ghost" href="https://www.youtube.com/watch?v=zmWIF-CYEoI" target="_blank" rel="noopener">Смотреть на YouTube</a>
         <a class="btn btn--ghost" href="https://vkvideo.ru/live-28867919_456239304" target="_blank" rel="noopener">Смотреть на VK Video</a>
       </div>
+
+      <nav class="toc" aria-label="Оглавление">
+        <span class="toc__label">Оглавление</span>
+        <a href="#o-chem">О чём выпуск</a>
+        <a href="#glavnoe">Три блока</a>
+        <a href="#prognoz">К чему готовиться</a>
+        <a href="#fakty">10 фактов</a>
+        <a href="#top5">ТОП-5 мыслей</a>
+        <a href="#vyvody">3 вывода</a>
+        <a href="#tsitaty">Цитаты</a>
+        <a href="#shagi">Дорожная карта</a>
+      </nav>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="o-chem">
     <div class="wrap">
       <span class="eyebrow">О чём выпуск</span>
       <h2 class="section-title">Паники нет — есть перераспределение</h2>
@@ -239,7 +256,7 @@
     </div>
   </section>
 
-  <section class="block block--dim">
+  <section class="block block--dim" id="glavnoe">
     <div class="wrap">
       <span class="eyebrow">Три блока разговора</span>
       <h2 class="section-title">Главное из эфира</h2>
@@ -278,7 +295,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="prognoz">
     <div class="wrap">
       <span class="eyebrow">Прогноз на 2027</span>
       <h2 class="section-title">К чему готовиться</h2>
@@ -293,7 +310,7 @@
     </div>
   </section>
 
-  <section class="block block--dim">
+  <section class="block block--dim" id="fakty">
     <div class="wrap">
       <span class="eyebrow">Цифры выпуска</span>
       <h2 class="section-title">10 фактов в числах</h2>
@@ -313,20 +330,7 @@
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <span class="eyebrow">Кому смотреть</span>
-      <h2 class="section-title">Выжимка под вашу роль</h2>
-      <ul class="list-check">
-        <li><b>Руководителям агентств</b> — карта бюджетов и каналов на 2027.</li>
-        <li><b>SMM-командам</b> — юридический чек-лист и как работать с клиентами, которые «хотят в Telegram».</li>
-        <li><b>Владельцам бизнеса</b> — трезвая оценка AI: где он экономит, а где только кажется.</li>
-        <li><b>Тем, кто продаёт</b> — как отвечать на «я сам нагенерю с ИИ».</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block block--dim">
+  <section class="block block--dim" id="top5">
     <div class="wrap">
       <span class="eyebrow">ТОП-5 фактов</span>
       <h2 class="section-title">Главные мысли эфира</h2>
@@ -352,8 +356,14 @@
         </div>
       </div>
 
-      <h3 style="margin-top:34px;font-size:20px;font-weight:800">Три вывода для агентства</h3>
-      <ol class="tezisy" style="margin-top:16px">
+    </div>
+  </section>
+
+  <section class="block" id="vyvody">
+    <div class="wrap">
+      <span class="eyebrow">Выводы</span>
+      <h2 class="section-title">Три вывода для агентства</h2>
+      <ol class="tezisy">
         <li><b>Бюджеты не исчезают — они переезжают.</b> Вопрос не «что мы потеряем», а «кто первым научится продавать ВК, ОК, retail media и натив».</li>
         <li><b>Юридическая гигиена становится платной услугой.</b> Ревизия контента, чек-листы, работа с юристами клиента — то, за что готовы платить в 2027-м.</li>
         <li><b>AI — гигиена, креатив — деньги.</b> Внедрять AI нужно, чтобы не отстать, но продавать нужно креатив и спецпроекты.</li>
@@ -361,7 +371,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="tsitaty">
     <div class="wrap">
       <span class="eyebrow">Цитаты и выводы</span>
       <h2 class="section-title">Пять цитат из эфира</h2>
@@ -369,7 +379,7 @@
       <div class="quotes">
         <figure class="quote">
           <blockquote>«Нестабильность стала новой стабильностью. Пора привыкнуть, что постоянно что-то меняется с нашими каналами, которые работали».</blockquote>
-          <figcaption>— Мария Кост, SMM-агентство «Кости»</figcaption>
+          <figcaption>— Илья Могилевцев, «О’Смысле»</figcaption>
           <p><b>Вывод:</b> строить стратегию «переждать запрет» бессмысленно. Нужна не антикризисная кампания, а постоянная функция: мониторинг правил + быстрая пересборка каналов.</p>
         </figure>
         <figure class="quote">
@@ -396,7 +406,7 @@
     </div>
   </section>
 
-  <section class="block block--dim">
+  <section class="block block--dim" id="shagi">
     <div class="wrap">
       <span class="eyebrow">Дорожная карта</span>
       <h2 class="section-title">ТОП-3 следующих шага на 2027</h2>
