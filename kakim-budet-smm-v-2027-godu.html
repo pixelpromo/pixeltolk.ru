@@ -84,13 +84,13 @@
   .speaker span { font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
   @media (max-width: 700px) { .speakers { grid-template-columns: 1fr; } }
 
-  .moderator { margin-top: 16px; background: var(--red); color: #fff; padding: 22px 24px; }
+  .moderator { margin-top: 16px; background: #fff; border: 1px solid rgba(204,0,0,0.35); padding: 22px 24px; }
   .moderator__head { display: flex; align-items: center; gap: 14px; }
-  .moderator__avatar { width: 48px; height: 48px; flex: none; border-radius: 50%; background: #fff; color: var(--red); display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
-  .moderator__role { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #fff; display: block; margin-bottom: 4px; }
-  .moderator__name { display: block; font-size: 17px; font-weight: 800; color: #fff; }
-  .moderator__org { display: block; font-size: 13.5px; color: rgba(255,255,255,0.85); }
-  .moderator blockquote { margin-top: 14px; font-size: 15.5px; line-height: 1.5; color: #fff; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 14px; }
+  .moderator__avatar { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+  .moderator__role { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 4px; }
+  .moderator__name { display: block; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .moderator__org { display: block; font-size: 13.5px; color: var(--grey); }
+  .moderator blockquote { margin-top: 14px; font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 14px; }
 
   /* Видео */
   .video { padding: 24px 0 0; }
