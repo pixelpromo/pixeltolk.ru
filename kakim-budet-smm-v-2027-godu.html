@@ -91,10 +91,11 @@
   .video__frame { position: relative; aspect-ratio: 16/9; background: #0B0B0B; }
   .video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .video__alt { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .toc { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .toc__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-right: 2px; }
-  .toc a { font-size: 14px; font-weight: 600; color: var(--ink); border: 1px solid var(--line); background: #fff; padding: 8px 14px; transition: border-color .12s ease, color .12s ease; }
-  .toc a:hover { border-color: var(--red); color: var(--red); }
+  .toc { margin-top: 28px; }
+  .toc__title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .toc__links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .toc__links a { font-size: 14px; font-weight: 600; color: var(--ink); border: 1px solid var(--line); background: #fff; padding: 8px 14px; transition: border-color .12s ease, color .12s ease; }
+  .toc__links a:hover { border-color: var(--red); color: var(--red); }
 
   /* Контентные секции */
   .block { background: #fff; }
@@ -222,15 +223,17 @@
       </div>
 
       <nav class="toc" aria-label="Оглавление">
-        <span class="toc__label">Оглавление</span>
-        <a href="#o-chem">О чём выпуск</a>
-        <a href="#glavnoe">Три блока</a>
-        <a href="#prognoz">К чему готовиться</a>
-        <a href="#fakty">10 фактов</a>
-        <a href="#top5">ТОП-5 мыслей</a>
-        <a href="#vyvody">3 вывода</a>
-        <a href="#tsitaty">Цитаты</a>
-        <a href="#shagi">Дорожная карта</a>
+        <h2 class="toc__title">Оглавление</h2>
+        <div class="toc__links">
+          <a href="#o-chem">О чём выпуск</a>
+          <a href="#glavnoe">Три блока</a>
+          <a href="#prognoz">К чему готовиться</a>
+          <a href="#fakty">10 фактов</a>
+          <a href="#top5">ТОП-5 мыслей</a>
+          <a href="#vyvody">3 вывода</a>
+          <a href="#tsitaty">Цитаты</a>
+          <a href="#shagi">Дорожная карта</a>
+        </div>
       </nav>
     </div>
   </section>
