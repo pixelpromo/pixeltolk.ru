@@ -312,16 +312,19 @@
   .upcoming__status { font-family: var(--font-mono); font-size: 11px; color: var(--red); text-transform: uppercase; letter-spacing: .12em; margin-top: 10px; }
   .upcoming h3 { font-size: 19px; font-weight: 800; margin: 12px 0; }
   .upcoming p { color: var(--grey); font-size: 14.5px; margin-top: auto; }
-  .upcoming__invite {
+  .invite {
     margin-top: 24px;
-    border: 1px dashed var(--red);
-    background: var(--red-soft);
-    padding: 18px 22px;
-    font-size: 16px;
-    font-weight: 600;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 30px 32px;
   }
-  .upcoming__invite a { color: var(--red); font-weight: 800; }
-  .upcoming__invite a:hover { text-decoration: underline; }
+  .invite h3 { font-size: 21px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .invite p { color: var(--ink-soft); font-size: 15.5px; margin-bottom: 14px; }
+  .invite ul { list-style: disc; padding-left: 20px; margin: 0 0 16px; }
+  .invite ul li { margin-bottom: 6px; color: var(--ink-soft); font-size: 15px; }
+  .invite b { color: var(--ink); }
+  .invite a { color: var(--red); font-weight: 700; }
+  .invite a:hover { text-decoration: underline; }
 
   /* ---------- Плитки-ссылки (участие, контакты, проекты, соцсети) ---------- */
   .tiles { display: grid; gap: 16px; }
@@ -685,28 +688,35 @@
     <div class="wrap">
       <span class="eyebrow">Что дальше</span>
       <h2 class="section-title">Анонсы будущих выпусков</h2>
-      <p class="section-sub">Темы и заголовки в разработке — анонсируем по мере готовности.</p>
+      <p class="section-sub">Следующая тема — ИИ в digital. Приглашаем гостей к участию.</p>
 
       <div class="upcoming__grid">
-        <article class="upcoming pix-corner reveal">
+        <article class="upcoming pix-corner reveal" style="grid-column: 1 / -1;">
           <span class="upcoming__label">Выпуск №02</span>
-          <h3>Тема в разработке</h3>
-          <span class="upcoming__status">Заголовок появится позже</span>
-        </article>
-        <article class="upcoming pix-corner reveal">
-          <span class="upcoming__label">Выпуск №03</span>
-          <h3>Тема в разработке</h3>
-          <span class="upcoming__status">Заголовок появится позже</span>
-        </article>
-        <article class="upcoming pix-corner reveal">
-          <span class="upcoming__label">Выпуск №04</span>
-          <h3>Тема в разработке</h3>
-          <span class="upcoming__status">Заголовок появится позже</span>
+          <h3>ИИ в digital: от экспериментов к реальным бизнес-решениям</h3>
+          <span class="upcoming__status">Приглашаем гостей</span>
         </article>
       </div>
 
-      <div class="upcoming__invite">
-        Хотите стать спикером одного из будущих выпусков? <a href="#uchastvovat">Напишите нам</a>
+      <div class="invite">
+        <h3>Пиксель Толк — разговор со смыслом. Приглашаем гостей! 🎙</h3>
+        <p>Talk — это разговор. Толк — это смысл. Именно эту идею мы заложили в наш новый проект «Пиксель Толк» — площадку для профессионального общения, обмена опытом и обсуждения актуальных вопросов digital-индустрии.</p>
+        <p><b>Тема следующего выпуска — «ИИ в digital: от экспериментов к реальным бизнес-решениям».</b></p>
+        <p>Собираем круглый стол, за которым представители digital-агентств поделятся практическим опытом внедрения искусственного интеллекта.</p>
+        <p><b>Что интересно обсудить:</b></p>
+        <ul>
+          <li>какие задачи уже делегируете ИИ;</li>
+          <li>какие инструменты и собственные разработки используете;</li>
+          <li>как автоматизируете внутренние бизнес-процессы;</li>
+          <li>каких результатов удалось достичь;</li>
+          <li>какие эксперименты оказались удачными, а какие не оправдали ожиданий.</li>
+        </ul>
+        <p>Команда Пиксель Плюс поделится своими наработками, а еще мы приглашаем 3–4 гостей из нашего профессионального сообщества.</p>
+        <p><b>Формат:</b> живой разговор, обмен опытом и обсуждение кейсов. В идеале — небольшая презентация на 2–3 слайда, которая поможет наглядно продемонстрировать ваши решения. Без длинных докладов и формальных выступлений.</p>
+        <p>Это возможность рассказать о своих разработках, познакомить профессиональное сообщество с экспертизой вашей команды, обменяться идеями с коллегами и найти новые точки для сотрудничества.</p>
+        <p><b>Хотите стать гостем следующего выпуска?</b> 👉 <a href="https://forms.yandex.ru/u/6b24deb6aeb3521687550779/" target="_blank" rel="noopener">Заполните короткую форму</a></p>
+        <p>Если остались вопросы, пишите Евгении — <a href="https://t.me/evgeniapixelplus" target="_blank" rel="noopener">@evgeniapixelplus</a></p>
+        <p>Давайте говорить о digital со смыслом! 🔥</p>
       </div>
     </div>
   </section>
